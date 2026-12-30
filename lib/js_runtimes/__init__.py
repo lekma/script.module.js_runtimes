@@ -115,8 +115,13 @@ class NodeRuntime(Runtime):
 
     # --------------------------------------------------------------------------
 
+    __excls__ = ("alpha", "beta")
+
     def _get_latest(self):
-        return json.loads(super()._get_latest())[0]["version"]
+        for ver in json.loads(super()._get_latest()):
+            if any(excl in (last := ver["version"]) for excl in self.__excls__):
+                continue
+            return last
 
     # --------------------------------------------------------------------------
 
